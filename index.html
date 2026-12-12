@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekap Nilai - SMK Swasta Prama Artha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <div>
+        <p class="school-name" id="school-name">SMK Swasta Prama Artha</p>
+        <h1 id="page-heading">Rekap Nilai PAS &mdash; Remedial &amp; Susulan</h1>
+        <p class="meta-line" id="meta-line">Semester Ganjil &middot; TP 2026/2027 &middot; KKTP 75</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-copy-wa" class="btn btn-secondary">Salin Teks WA</button>
+        <button type="button" id="btn-download-png" class="btn btn-secondary">Download PNG</button>
+        <button type="button" id="btn-print" class="btn btn-primary">Cetak / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="import-card no-print" aria-label="Import file Excel">
+      <div class="import-dropzone" id="dropzone">
+        <div class="import-info">
+          <h2>Import File Excel (.xlsx / .xls)</h2>
+          <p id="data-source-label">Belum ada file diimport. Pilih 1 atau beberapa file Excel untuk mulai rekap &amp; cetak.</p>
+        </div>
+        <div class="import-controls">
+          <label class="kktp-field">
+            <span>KKTP</span>
+            <input type="number" id="kktp-input" value="75" min="1" max="100">
+          </label>
+          <label class="auto-print-field">
+            <input type="checkbox" id="auto-print-toggle" checked>
+            <span>Langsung cetak setelah import</span>
+          </label>
+          <label for="excel-input" class="btn btn-primary file-btn">Pilih File Excel</label>
+          <input type="file" id="excel-input" accept=".xlsx,.xls" multiple hidden>
+          <button type="button" id="btn-reset-data" class="btn btn-outline" hidden>Kosongkan Data</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls no-print" aria-label="Filter data nilai">
+      <div class="assessment-bar">
+        <span class="assessment-label">Pilih Nilai:</span>
+        <div class="assessment-tabs" id="assessment-tabs" role="tablist" aria-label="Jenis penilaian"></div>
+      </div>
+
+      <div class="class-tabs" id="class-tabs" role="tablist" aria-label="Pilih kelas"></div>
+
+      <div class="filter-bar">
+        <div class="status-pills" id="status-pills" role="group" aria-label="Filter status"></div>
+        <div class="search-wrap">
+          <label for="search-input" class="sr-only">Cari nama siswa</label>
+          <input type="search" id="search-input" placeholder="Cari nama siswa..." autocomplete="off">
+        </div>
+        <label class="toggle-detail">
+          <input type="checkbox" id="toggle-detail">
+          <span>Tampilkan semua kolom (UH 1, UH 2, PTS, PAS)</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="summary-grid no-print" aria-label="Ringkasan statistik">
+      <article class="stat-card">
+        <span class="stat-label">Total Siswa</span>
+        <strong class="stat-value" id="stat-total">0</strong>
+      </article>
+      <article class="stat-card stat-remedial">
+        <span class="stat-label">Remedial (&lt; <span class="kktp-val">75</span>)</span>
+        <strong class="stat-value" id="stat-remedial">0</strong>
+      </article>
+      <article class="stat-card stat-susulan">
+        <span class="stat-label">Susulan (Kosong)</span>
+        <strong class="stat-value" id="stat-susulan">0</strong>
+      </article>
+      <article class="stat-card stat-tuntas">
+        <span class="stat-label">Tuntas (&ge; <span class="kktp-val">75</span>)</span>
+        <strong class="stat-value" id="stat-tuntas">0</strong>
+      </article>
+    </section>
+
+    <section class="table-section no-print" aria-live="polite">
+      <div class="table-header-bar">
+        <div>
+          <h2 id="section-title">Belum Ada Data</h2>
+          <p class="section-sub" id="section-sub">Import file Excel dulu</p>
+        </div>
+        <span class="row-count" id="row-count">0 ditampilkan</span>
+      </div>
+
+      <div class="table-wrap">
+        <table id="nilai-table">
+          <thead>
+            <tr id="table-head-row"></tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p id="empty-state-text">Tidak ada siswa yang sesuai dengan filter.</p>
+      </div>
+
+      <p class="footnote" id="footnote"></p>
+    </section>
+
+    <section id="print-container" class="print-only" aria-hidden="true"></section>
+  </main>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="lib/xlsx.mini.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
